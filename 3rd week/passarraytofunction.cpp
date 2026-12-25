@@ -14,7 +14,7 @@ int main()
     int size  = sizeof(prices)/sizeof(prices[0]); // calculate the size of the array
     double total = getTotal(prices, size); // for total ammount pass the argument to the getTotal function
 
-    cout << total << "\n"; // print total
+    cout << "$" << total << "\n"; // print total
     
     return 0;
 }
