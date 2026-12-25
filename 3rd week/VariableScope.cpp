@@ -22,10 +22,14 @@ int main(){
 
     printNum(num);
 
+    return 0;
+    
 }
 
 void printNum(int num){
 
     cout << "The value of the global variable num is: " << num << std::endl; // this line of code can be used anywhere in the program because it is a global variable
 
+      return 0;
+    
 }
