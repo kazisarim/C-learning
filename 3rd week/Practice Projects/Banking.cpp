@@ -10,7 +10,7 @@ double withdraw(double balance); // show withdraw function declaration (the doub
 int main(){
 
     int choice;
-    int balance = 0;
+    double balance = 0;
 
     do{
         cout << "****** Welcome to the C++ ATM Machine ******\n"; // welcome message
@@ -50,15 +50,24 @@ double deposit(){
     double amount;
     cout << "Enter the amount to deposit: $"; // prompt user to enter deposit amount
     cin >> amount; // assign the input to amount variable
-    return amount; // return the deposit amount to be added to balance in the main function
-    
+
+    if (amount <= 0){ // check if the deposit amount is zero or negative
+        cout << "Invalid deposit amount. Transaction canceled.\n"; // display invalid deposit message
+        return 0; // return 0 to indicate no change in balance
+    } else {
+        cout << "Deposit successful.\n"; // display deposit confirmation
+        return amount; // return the deposit amount to be added to balance in the main function
+    }
 }
 double withdraw(double balance){
     double amount;
     cout << "Enter the amount to withdraw: $"; // prompt user to enter withdrawal amount
     cin >> amount; // assign the input to amount variable
 
-    if(amount > balance){ // check if the withdrawal amount is greater than the current balance
+    if(amount <= 0){ // check if the withdrawal amount is zero or negative
+        cout << "Invalid withdrawal amount. Transaction canceled.\n"; // display invalid withdrawal message
+        return balance; // return the current balance without any changes
+    } else if(amount > balance){ // check if the withdrawal amount is greater than the current balance
         cout << "Insufficient funds. Transaction canceled.\n"; // display insufficient funds message
         return balance; // return the current balance without any changes
     } else {
