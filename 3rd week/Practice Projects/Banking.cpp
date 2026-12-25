@@ -13,13 +13,14 @@ int main(){
     int balance = 0;
 
     do{
-
+        cout << "****** Welcome to the C++ ATM Machine ******\n"; // welcome message
         cout << "1. Show Balance\n"; // choice 1 will show the balance
         cout << "2. Deposit\n"; // choice 2 will deposit money
         cout << "3. Withdraw\n"; // choice 3 will withdraw money
         cout << "4. Exit\n"; // choice 4 will exit the program
         cout << "Enter your choice: "; // input choice from user
         cin >> choice; // assign the input to choice variable
+        cout << "*******************************************\n"; // display a line of asterisks for better readability
 
         switch(choice){
             case 1:
